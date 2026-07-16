@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akademi 4 Mapel Kelas 2</title>
+    <link rel="stylesheet" href="styles.css?v=agent-f2-20260626-1" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Ringkasan belajar">
+        <img class="hero-poster" src="assets/agent-f2-team.png?v=agent-f2-20260626-1" alt="Agent F2 di markas teknologi" />
+        <div>
+          <p class="eyebrow">Agent F2 Learning Command</p>
+          <h1>Agent F2 Hero Academy</h1>
+          <p class="subtitle">
+            Matematika ESPS, Math Praxis, Science Praxis, dan WOW with English
+            dalam roadmap 1 semester, ditambah Math P1 Catch-up untuk bab kelas 1
+            yang perlu dituntaskan.
+          </p>
+        </div>
+        <div class="hero-agents" aria-label="Agent Fata dan Agent Farras">
+          <img class="hero-team" src="assets/agent-f2-team.png?v=agent-f2-20260626-1" alt="Agent Fata dan Agent Farras di markas teknologi" />
+          <img class="hero-portrait" src="assets/agent-fata-portrait.png?v=agent-f2-20260626-1" alt="Agent Fata dengan kostum superhero" />
+        </div>
+        <div class="progress-card">
+          <span id="totalStars">0</span>
+          <small>Total bintang</small>
+          <button id="resetBtn" type="button" class="link-button">Reset progres</button>
+        </div>
+      </section>
+
+      <section class="subject-strip" aria-label="Pilih mata pelajaran">
+        <button class="subject active" data-subject="matematika" type="button">
+          <span class="subject-icon math-id" aria-hidden="true"></span>
+          <span>Matematika</span>
+        </button>
+        <button class="subject" data-subject="math" type="button">
+          <span class="subject-icon math-spc" aria-hidden="true"></span>
+          <span>Math SPC</span>
+        </button>
+        <button class="subject" data-subject="math1" type="button">
+          <span class="subject-icon math-p1" aria-hidden="true"></span>
+          <span>Math P1 Review</span>
+        </button>
+        <button class="subject" data-subject="science" type="button">
+          <span class="subject-icon science" aria-hidden="true"></span>
+          <span>Science SPC</span>
+        </button>
+        <button class="subject" data-subject="english" type="button">
+          <span class="subject-icon english" aria-hidden="true"></span>
+          <span>WOW English</span>
+        </button>
+      </section>
+
+      <section class="board">
+        <aside class="planner" aria-label="Roadmap 1 semester">
+          <div class="section-title">
+            <h2>Roadmap 1 Semester</h2>
+            <p>Pilih misi. Kerjakan bertahap sampai siap mengikuti pelajaran sekolah.</p>
+          </div>
+          <div id="dayGrid" class="day-grid"></div>
+        </aside>
+
+        <section class="workspace">
+          <div class="workspace-head">
+            <div>
+              <p id="subjectLabel" class="eyebrow">Matematika</p>
+              <h2 id="lessonTitle">Judul misi</h2>
+            </div>
+            <div id="lessonLevel" class="level-pill">Core</div>
+          </div>
+
+          <div class="lesson-grid">
+            <article class="concept-card">
+              <h3>Konsep Inti</h3>
+              <p id="conceptText"></p>
+            </article>
+            <article class="concept-card accent">
+              <h3>Target Bisa</h3>
+              <p id="targetText"></p>
+            </article>
+          </div>
+
+          <div class="mode-tabs">
+            <button id="learnTab" class="mode active" type="button">Belajar</button>
+            <button id="mindTab" class="mode" type="button">Mind Map</button>
+            <button id="quizTab" class="mode" type="button">Kuis</button>
+            <button id="practiceTab" class="mode" type="button">Praktik</button>
+            <button id="assessmentTab" class="mode" type="button">Penilaian</button>
+            <button id="sourceTab" class="mode" type="button">Riset</button>
+          </div>
+
+          <section id="learnPanel" class="panel">
+            <div id="selfStudy" class="self-study"></div>
+            <div id="skillCards" class="skill-cards"></div>
+          </section>
+
+          <section id="mindPanel" class="panel hidden">
+            <div class="mind-layout">
+              <article class="mind-card">
+                <h3>Mind Map Materi</h3>
+                <div id="mindMap" class="mind-map"></div>
+              </article>
+              <article class="illustration-card">
+                <h3>Ilustrasi Konsep</h3>
+                <div id="lessonIllustration" class="lesson-illustration"></div>
+                <p id="illustrationCaption"></p>
+              </article>
+            </div>
+          </section>
+
+          <section id="quizPanel" class="panel hidden">
+            <div class="quiz-top">
+              <p id="quizCount" class="eyebrow">Soal 1 dari 4</p>
+              <div id="quizScore" class="level-pill">0 benar</div>
+            </div>
+            <div id="quizVisual" class="question-visual" aria-label="Ilustrasi soal"></div>
+            <h3 id="questionText" class="question"></h3>
+            <div id="choices" class="choices"></div>
+            <p id="feedback" class="feedback">Pilih jawaban.</p>
+            <div class="actions">
+              <button id="nextQuestionBtn" type="button" disabled>Lanjut</button>
+              <button id="finishLessonBtn" type="button" class="finish hidden">Selesai</button>
+            </div>
+          </section>
+
+          <section id="practicePanel" class="panel hidden">
+            <div class="practice-box">
+              <h3>Tantangan Praktik</h3>
+              <p id="practiceText"></p>
+              <label for="reflectionInput">Catatan jawaban atau hasil percobaan</label>
+              <textarea id="reflectionInput" rows="5" placeholder="Tulis caramu berpikir, hasil pengamatan, atau kalimat latihan..."></textarea>
+              <button id="saveReflectionBtn" type="button">Simpan Catatan</button>
+            </div>
+            <ul id="reflectionList" class="reflection-list"></ul>
+          </section>
+
+          <section id="assessmentPanel" class="panel hidden">
+            <div class="assessment-box">
+              <div>
+                <h3>Bank Soal Penilaian</h3>
+                <p id="assessmentIntro">Pilih jenis penilaian untuk mapel aktif.</p>
+              </div>
+              <div class="assessment-tabs" aria-label="Jenis penilaian">
+                <button class="assessment-type active" data-assessment="ph1" type="button">PH 1</button>
+                <button class="assessment-type" data-assessment="asts" type="button">ASTS</button>
+                <button class="assessment-type" data-assessment="ph2" type="button">PH 2</button>
+                <button class="assessment-type" data-assessment="asas" type="button">ASAS S1</button>
+              </div>
+            </div>
+            <div class="assessment-quiz">
+              <div class="quiz-top">
+                <p id="assessmentCount" class="eyebrow">Soal 1</p>
+                <div id="assessmentScore" class="level-pill">0 benar</div>
+              </div>
+              <div id="assessmentVisual" class="question-visual" aria-label="Ilustrasi soal penilaian"></div>
+              <h3 id="assessmentQuestion" class="question"></h3>
+              <div id="assessmentChoices" class="choices"></div>
+              <p id="assessmentFeedback" class="feedback">Pilih jawaban.</p>
+              <div class="actions">
+                <button id="nextAssessmentBtn" type="button" disabled>Lanjut</button>
+                <button id="restartAssessmentBtn" type="button" class="finish hidden">Ulangi Penilaian</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="sourcePanel" class="panel hidden">
+            <div class="research-note">
+              <h3>Dasar Penyusunan</h3>
+              <p>
+                Latihan dibuat orisinal dan tidak menyalin soal dari buku. Topik
+                diselaraskan dengan buku yang disebutkan dan dokumen kurikulum
+                resmi yang terbuka.
+              </p>
+              <ul>
+                <li>Matematika nasional: bilangan, operasi, pengukuran, geometri, data.</li>
+                <li>Math Primary 2 Singapore: numbers to 1000, addition/subtraction to 1000, multiplication/division, fractions, money, length, mass, volume, time, shapes, patterns, graphs.</li>
+                <li>Math Primary 1 catch-up: solids, tessellations, numbers to 100, operations to 100, length, mass, time, temperature.</li>
+                <li>Science Primary: inquiry skills dan fondasi tema diversity, cycles, systems, interactions, energy.</li>
+                <li>WOW with English: halaman resmi Marshall Cavendish menyebut seri English as a Foreign Language untuk Grade K-9, memadukan Cambridge English standards dan Singapore approach, memakai Learn-Try-Apply, explicit grammar/vocabulary, speaking, dan writing support. Nama tema/unit exact perlu dikonfirmasi dari daftar isi buku sekolah.</li>
+              </ul>
+              <div class="source-links">
+                <a href="https://www.moe.gov.sg/primary/curriculum/syllabus" target="_blank" rel="noreferrer">MOE Singapore syllabuses</a>
+                <a href="https://buku.kemdikbud.go.id/" target="_blank" rel="noreferrer">Buku Kemdikbud</a>
+                <a href="https://www.erlangga.co.id/" target="_blank" rel="noreferrer">Erlangga</a>
+                <a href="https://www.mceducation.com/" target="_blank" rel="noreferrer">Marshall Cavendish Education</a>
+                <a href="https://www.mceducation.com/wow-with-english" target="_blank" rel="noreferrer">WOW with English</a>
+                <a href="https://www.moe.gov.sg/media/files/primary/2020-english-language-primary.pdf" target="_blank" rel="noreferrer">MOE English Syllabus 2020</a>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
