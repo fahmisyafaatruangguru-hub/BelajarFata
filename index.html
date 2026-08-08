@@ -1,199 +1,456 @@
 <!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Akademi 4 Mapel Kelas 2</title>
-    <link rel="stylesheet" href="styles.css?v=agent-f2-20260626-1" />
-  </head>
-  <body>
-    <main class="shell">
-      <section class="topbar" aria-label="Ringkasan belajar">
-        <img class="hero-poster" src="assets/agent-f2-team.png?v=agent-f2-20260626-1" alt="Agent F2 di markas teknologi" />
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Examination - Interactive English Quiz</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #d7dee8;
+      --paper: #ffffff;
+      --bg: #eef4fb;
+      --blue: #2563eb;
+      --green: #16803c;
+      --red: #c0392b;
+      --soft-blue: #eaf2ff;
+      --soft-green: #eaf8ef;
+      --soft-red: #fff0ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 8px 24px rgba(28, 55, 90, .10);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: 0;
+      color: #174a7c;
+      text-align: center;
+    }
+
+    .student {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .score {
+      font-weight: 700;
+      color: #174a7c;
+    }
+
+    button {
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    button.secondary {
+      color: #174a7c;
+      background: #dcecff;
+    }
+
+    section {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    .instruction {
+      margin: 14px 0 10px;
+      padding: 10px 12px;
+      border-left: 5px solid #2f80ed;
+      background: var(--soft-blue);
+      font-weight: 700;
+    }
+
+    .question {
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .question-title {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .number {
+      flex: 0 0 auto;
+      min-width: 30px;
+      color: #174a7c;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .choice input { width: 18px; height: 18px; }
+
+    .choice:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+    }
+
+    .question.correct {
+      border-color: #7bc99a;
+      background: var(--soft-green);
+    }
+
+    .question.wrong {
+      border-color: #f0a29a;
+      background: var(--soft-red);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .correct .feedback,
+    .wrong .feedback { display: block; }
+
+    .correct .feedback { color: var(--green); }
+    .wrong .feedback { color: var(--red); }
+
+    .picture {
+      display: block;
+      max-width: min(100%, 560px);
+      margin: 10px auto 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .reading {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fbfcff;
+      border: 1px solid var(--line);
+    }
+
+    .answer-input {
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 720px) {
+      .student,
+      .choices { grid-template-columns: 1fr; }
+      header { position: static; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      header { position: static; box-shadow: none; }
+      button, .toolbar { display: none; }
+      .question { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Daily Examination</h1>
+      <div class="student">
+        <label>Name <input type="text" id="studentName" autocomplete="name"></label>
+        <label>Class <input type="text" id="studentClass"></label>
+      </div>
+      <div class="toolbar">
+        <div class="score" id="score">Score: - / 30</div>
         <div>
-          <p class="eyebrow">Agent F2 Learning Command</p>
-          <h1>Agent F2 Hero Academy</h1>
-          <p class="subtitle">
-            Matematika ESPS, Math Praxis, Science Praxis, dan WOW with English
-            dalam roadmap 1 semester, ditambah Math P1 Catch-up untuk bab kelas 1
-            yang perlu dituntaskan.
-          </p>
+          <button type="button" id="checkBtn">Check Answers</button>
+          <button type="button" class="secondary" id="resetBtn">Reset</button>
         </div>
-        <div class="hero-agents" aria-label="Agent Fata dan Agent Farras">
-          <img class="hero-team" src="assets/agent-f2-team.png?v=agent-f2-20260626-1" alt="Agent Fata dan Agent Farras di markas teknologi" />
-          <img class="hero-portrait" src="assets/agent-fata-portrait.png?v=agent-f2-20260626-1" alt="Agent Fata dengan kostum superhero" />
+      </div>
+    </header>
+
+    <section>
+      <h2>Part 1 Multiple Choice</h2>
+
+      <div class="instruction">Look at the picture below. Answer questions 1-3.</div>
+      <img class="picture" src="interactive_assets/img_0_drawing.png" alt="Children holding dolls">
+      <div id="q1" class="question" data-answer="B"></div>
+      <div id="q2" class="question" data-answer="B"></div>
+      <div id="q3" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer questions 4-5.</div>
+      <img class="picture" src="interactive_assets/img_1.png" alt="Fruit on a table">
+      <div id="q4" class="question" data-answer="B"></div>
+      <div id="q5" class="question" data-answer="C"></div>
+
+      <div class="instruction">Look at the picture below. Answer questions 6-7.</div>
+      <img class="picture" src="interactive_assets/img_2.png" alt="Children in a garden holding animals">
+      <div id="q6" class="question" data-answer="A"></div>
+      <div id="q7" class="question" data-answer="B"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 8.</div>
+      <img class="picture" src="interactive_assets/img_3.png" alt="Children talking about a garden">
+      <div id="q8" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 9.</div>
+      <img class="picture" src="interactive_assets/img_4_drawing.png" alt="Children talking about a kite">
+      <div id="q9" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 10.</div>
+      <img class="picture" src="interactive_assets/img_5.png" alt="Fruit on a table with two pupils">
+      <div id="q10" class="question" data-answer="C"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 11.</div>
+      <img class="picture" src="interactive_assets/img_6.png" alt="Animal cards">
+      <div id="q11" class="question" data-answer="B"></div>
+
+      <div class="instruction">Read the text carefully. Answer questions 12-15.</div>
+      <div class="reading">
+        <p><strong>Fata:</strong> Hello, I am Fata. My family is from Indonesia. I’ve got a red bicycle. My family is me, my mother, my father, and my little brother. I have not got any sisters.</p>
+        <p><strong>Neymar:</strong> Hi, my name’s Neymar. I’m from Brazil. I’ve got a sister, but I haven’t got any brothers. Our house is small. I’ve got a horse. It’s black and white and its name is Zebra.</p>
+        <p><strong>Zubair:</strong> Hello! My name is Zubair. I am from Egypt. My family has got a house. It’s got a big garden with apple trees in it. I’ve got two cats. Their names are Miu-Miu and Maw-Maw.</p>
+      </div>
+      <div id="q12" class="question" data-answer="B"></div>
+      <div id="q13" class="question" data-answer="C"></div>
+      <div id="q14" class="question" data-answer="B"></div>
+      <div id="q15" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 16.</div>
+      <img class="picture" src="interactive_assets/img_7.png" alt="Fata's desk in the classroom">
+      <div id="q16" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 17.</div>
+      <img class="picture" src="interactive_assets/img_8.png" alt="Anna's desk in the classroom">
+      <div id="q17" class="question" data-answer="B"></div>
+
+      <div class="instruction">Look at the picture below. Answer questions 18-20.</div>
+      <img class="picture" src="interactive_assets/img_9.png" alt="Fathan's and Adzka's desks in the classroom">
+      <div id="q18" class="question" data-answer="A"></div>
+      <div id="q19" class="question" data-answer="B"></div>
+      <div id="q20" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer questions 21-24.</div>
+      <img class="picture" src="interactive_assets/img_10.png" alt="Kites and possessive pronouns">
+      <div id="q21" class="question" data-answer="A"></div>
+      <div id="q22" class="question" data-answer="B"></div>
+      <div id="q23" class="question" data-answer="A"></div>
+      <div id="q24" class="question" data-answer="C"></div>
+
+      <div class="instruction">Look at the picture below. Answer questions 25-27.</div>
+      <img class="picture" src="interactive_assets/img_11.png" alt="Three cats with their owners">
+
+      <div class="instruction">Look at the picture below. Answer question 25.</div>
+      <img class="picture" src="interactive_assets/cat_his_person.png" alt="The person for question 25">
+      <div id="q25" class="question" data-answer="A"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 26.</div>
+      <img class="picture" src="interactive_assets/cat_hers_person.png" alt="The person for question 26">
+      <div id="q26" class="question" data-answer="C"></div>
+
+      <div class="instruction">Look at the picture below. Answer question 27.</div>
+      <img class="picture" src="interactive_assets/cat_theirs_person.png" alt="The people for question 27">
+      <div id="q27" class="question" data-answer="A"></div>
+    </section>
+
+    <section>
+      <h2>Part 2 Arrange the Words</h2>
+      <div id="q28" class="question text-question" data-answer="which kite is orange"></div>
+      <div id="q29" class="question text-question" data-answer="which cat is very small"></div>
+      <div id="q30" class="question text-question" data-answer="which girl has got a book"></div>
+    </section>
+
+    <footer>Interactive version for classroom practice. Students can click choices and type answers directly.</footer>
+  </main>
+
+  <script>
+    const questions = [
+      { n: 1, text: "What has Farras got?", choices: ["Fox Doll", "Zebra Doll", "Teddy Bear Doll"] },
+      { n: 2, text: "What has Zahra got?", choices: ["Teddy Bear Doll", "Fox Doll", "Zebra Doll"] },
+      { n: 3, text: "Who has a Teddy Bear Doll?", choices: ["Fata", "Farras", "Zahra"] },
+      { n: 4, text: "What fruit is on the table?", choices: ["Mango", "Apple", "Melon"] },
+      { n: 5, text: "What fruit is not on the table?", choices: ["Orange", "Apple", "Mango"] },
+      { n: 6, text: "What has Fata got?", choices: ["Peacock", "White Cat", "Yellow Cat"] },
+      { n: 7, text: "Where are they?", choices: ["At the zoo", "In the garden", "At the school"] },
+      { n: 8, text: "Complete the conversation in the picture.", choices: ["Yes, I have", "No, I haven't", "Yes, of course"] },
+      { n: 9, text: "Complete the conversation in the picture.", choices: ["A: Have you got a kite? B: Yes, I have", "A: Have you got a kite? B: No, I haven't", "A: Yes, of course. B: Have you got a kite?"] },
+      { n: 10, text: "Which fruit is a grape?", choices: ["The red fruit", "The orange fruit", "The purple fruit"] },
+      { n: 11, text: "Which animal has got a long tail?", choices: ["Snake", "Lizard", "Giraffe"] },
+      { n: 12, text: "Which boy is from Brazil?", choices: ["Fata", "Neymar", "Zubair"] },
+      { n: 13, text: "Which boy has got two cats named Miu-Miu and Maw-Maw?", choices: ["Fata", "Neymar", "Zubair"] },
+      { n: 14, text: "Which boy has got a horse?", choices: ["Fata", "Neymar", "Zubair"] },
+      { n: 15, text: "Which boy has got a red bicycle?", choices: ["Fata", "Neymar", "Zubair"] },
+      { n: 16, text: "This is my desk. This desk is _____.", choices: ["mine", "his", "theirs"] },
+      { n: 17, text: "This is Anna's desk. This desk is _____.", choices: ["his", "hers", "ours"] },
+      { n: 18, text: "These are Fathan's and Adzka's desks. These desks are _____.", choices: ["theirs", "mine", "yours"] },
+      { n: 19, text: "This is your desk. This desk is _____.", choices: ["hers", "yours", "ours"] },
+      { n: 20, text: "These are our desks. These desks are _____.", choices: ["ours", "his", "mine"] },
+      { n: 21, text: "Choose the correct word.", choices: ["his", "hers", "mine"] },
+      { n: 22, text: "Choose the correct word.", choices: ["ours", "theirs", "mine"] },
+      { n: 23, text: "Choose the correct word.", choices: ["theirs", "ours", "his"] },
+      { n: 24, text: "Choose the correct word.", choices: ["his", "theirs", "ours"] },
+      { n: 25, text: "Which cat is his?", choices: ["the short one", "the long one", "the tall one"] },
+      { n: 26, text: "Which cat is hers?", choices: ["the long one", "the very small one", "the white one"] },
+      { n: 27, text: "Which cat is theirs?", choices: ["the long one", "the very small one", "the white one"] },
+    ];
+
+    const textQuestions = [
+      { n: 28, text: "Arrange into a question: kite / which / orange / is", placeholder: "Type your answer here" },
+      { n: 29, text: "Arrange into a question: cat / which / very small / is", placeholder: "Type your answer here" },
+      { n: 30, text: "Arrange into a question: girl / which / has got / a book", placeholder: "Type your answer here" },
+    ];
+
+    function renderQuestion(q) {
+      const el = document.getElementById(`q${q.n}`);
+      const letters = ["A", "B", "C"];
+      el.innerHTML = `
+        <div class="question-title"><span class="number">${q.n}.</span><span>${q.text}</span></div>
+        <div class="choices">
+          ${q.choices.map((choice, i) => `
+            <label class="choice">
+              <input type="radio" name="q${q.n}" value="${letters[i]}">
+              <span>${letters[i]}. ${choice}</span>
+            </label>
+          `).join("")}
         </div>
-        <div class="progress-card">
-          <span id="totalStars">0</span>
-          <small>Total bintang</small>
-          <button id="resetBtn" type="button" class="link-button">Reset progres</button>
-        </div>
-      </section>
+        <div class="feedback"></div>
+      `;
+    }
 
-      <section class="subject-strip" aria-label="Pilih mata pelajaran">
-        <button class="subject active" data-subject="matematika" type="button">
-          <span class="subject-icon math-id" aria-hidden="true"></span>
-          <span>Matematika</span>
-        </button>
-        <button class="subject" data-subject="math" type="button">
-          <span class="subject-icon math-spc" aria-hidden="true"></span>
-          <span>Math SPC</span>
-        </button>
-        <button class="subject" data-subject="math1" type="button">
-          <span class="subject-icon math-p1" aria-hidden="true"></span>
-          <span>Math P1 Review</span>
-        </button>
-        <button class="subject" data-subject="science" type="button">
-          <span class="subject-icon science" aria-hidden="true"></span>
-          <span>Science SPC</span>
-        </button>
-        <button class="subject" data-subject="english" type="button">
-          <span class="subject-icon english" aria-hidden="true"></span>
-          <span>WOW English</span>
-        </button>
-      </section>
+    function renderTextQuestion(q) {
+      const el = document.getElementById(`q${q.n}`);
+      el.innerHTML = `
+        <div class="question-title"><span class="number">${q.n}.</span><span>${q.text}</span></div>
+        <input class="answer-input" type="text" name="q${q.n}" placeholder="${q.placeholder}">
+        <div class="feedback"></div>
+      `;
+    }
 
-      <section class="board">
-        <aside class="planner" aria-label="Roadmap 1 semester">
-          <div class="section-title">
-            <h2>Roadmap 1 Semester</h2>
-            <p>Pilih misi. Kerjakan bertahap sampai siap mengikuti pelajaran sekolah.</p>
-          </div>
-          <div id="dayGrid" class="day-grid"></div>
-        </aside>
+    function normalize(value) {
+      return value.trim().toLowerCase().replace(/[?.!]/g, "").replace(/\s+/g, " ");
+    }
 
-        <section class="workspace">
-          <div class="workspace-head">
-            <div>
-              <p id="subjectLabel" class="eyebrow">Matematika</p>
-              <h2 id="lessonTitle">Judul misi</h2>
-            </div>
-            <div id="lessonLevel" class="level-pill">Core</div>
-          </div>
+    function checkAnswers() {
+      let score = 0;
+      for (let n = 1; n <= 30; n++) {
+        const el = document.getElementById(`q${n}`);
+        const answer = el.dataset.answer;
+        let value = "";
+        if (n <= 27) {
+          const checked = el.querySelector("input:checked");
+          value = checked ? checked.value : "";
+        } else {
+          value = normalize(el.querySelector("input").value);
+        }
 
-          <div class="lesson-grid">
-            <article class="concept-card">
-              <h3>Konsep Inti</h3>
-              <p id="conceptText"></p>
-            </article>
-            <article class="concept-card accent">
-              <h3>Target Bisa</h3>
-              <p id="targetText"></p>
-            </article>
-          </div>
+        const ok = value === answer;
+        el.classList.toggle("correct", ok);
+        el.classList.toggle("wrong", !ok);
+        el.querySelector(".feedback").textContent = ok ? "Correct" : `Correct answer: ${answer.length === 1 ? answer : answer.charAt(0).toUpperCase() + answer.slice(1) + "?"}`;
+        if (ok) score++;
+      }
+      document.getElementById("score").textContent = `Score: ${score} / 30`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-          <div class="mode-tabs">
-            <button id="learnTab" class="mode active" type="button">Belajar</button>
-            <button id="mindTab" class="mode" type="button">Mind Map</button>
-            <button id="quizTab" class="mode" type="button">Kuis</button>
-            <button id="practiceTab" class="mode" type="button">Praktik</button>
-            <button id="assessmentTab" class="mode" type="button">Penilaian</button>
-            <button id="sourceTab" class="mode" type="button">Riset</button>
-          </div>
+    function resetQuiz() {
+      document.querySelectorAll("input[type='radio']").forEach(input => input.checked = false);
+      document.querySelectorAll(".answer-input").forEach(input => input.value = "");
+      document.querySelectorAll(".question").forEach(el => {
+        el.classList.remove("correct", "wrong");
+        const feedback = el.querySelector(".feedback");
+        if (feedback) feedback.textContent = "";
+      });
+      document.getElementById("score").textContent = "Score: - / 30";
+    }
 
-          <section id="learnPanel" class="panel">
-            <div id="selfStudy" class="self-study"></div>
-            <div id="skillCards" class="skill-cards"></div>
-          </section>
-
-          <section id="mindPanel" class="panel hidden">
-            <div class="mind-layout">
-              <article class="mind-card">
-                <h3>Mind Map Materi</h3>
-                <div id="mindMap" class="mind-map"></div>
-              </article>
-              <article class="illustration-card">
-                <h3>Ilustrasi Konsep</h3>
-                <div id="lessonIllustration" class="lesson-illustration"></div>
-                <p id="illustrationCaption"></p>
-              </article>
-            </div>
-          </section>
-
-          <section id="quizPanel" class="panel hidden">
-            <div class="quiz-top">
-              <p id="quizCount" class="eyebrow">Soal 1 dari 4</p>
-              <div id="quizScore" class="level-pill">0 benar</div>
-            </div>
-            <div id="quizVisual" class="question-visual" aria-label="Ilustrasi soal"></div>
-            <h3 id="questionText" class="question"></h3>
-            <div id="choices" class="choices"></div>
-            <p id="feedback" class="feedback">Pilih jawaban.</p>
-            <div class="actions">
-              <button id="nextQuestionBtn" type="button" disabled>Lanjut</button>
-              <button id="finishLessonBtn" type="button" class="finish hidden">Selesai</button>
-            </div>
-          </section>
-
-          <section id="practicePanel" class="panel hidden">
-            <div class="practice-box">
-              <h3>Tantangan Praktik</h3>
-              <p id="practiceText"></p>
-              <label for="reflectionInput">Catatan jawaban atau hasil percobaan</label>
-              <textarea id="reflectionInput" rows="5" placeholder="Tulis caramu berpikir, hasil pengamatan, atau kalimat latihan..."></textarea>
-              <button id="saveReflectionBtn" type="button">Simpan Catatan</button>
-            </div>
-            <ul id="reflectionList" class="reflection-list"></ul>
-          </section>
-
-          <section id="assessmentPanel" class="panel hidden">
-            <div class="assessment-box">
-              <div>
-                <h3>Bank Soal Penilaian</h3>
-                <p id="assessmentIntro">Pilih jenis penilaian untuk mapel aktif.</p>
-              </div>
-              <div class="assessment-tabs" aria-label="Jenis penilaian">
-                <button class="assessment-type active" data-assessment="ph1" type="button">PH 1</button>
-                <button class="assessment-type" data-assessment="asts" type="button">ASTS</button>
-                <button class="assessment-type" data-assessment="ph2" type="button">PH 2</button>
-                <button class="assessment-type" data-assessment="asas" type="button">ASAS S1</button>
-              </div>
-            </div>
-            <div class="assessment-quiz">
-              <div class="quiz-top">
-                <p id="assessmentCount" class="eyebrow">Soal 1</p>
-                <div id="assessmentScore" class="level-pill">0 benar</div>
-              </div>
-              <div id="assessmentVisual" class="question-visual" aria-label="Ilustrasi soal penilaian"></div>
-              <h3 id="assessmentQuestion" class="question"></h3>
-              <div id="assessmentChoices" class="choices"></div>
-              <p id="assessmentFeedback" class="feedback">Pilih jawaban.</p>
-              <div class="actions">
-                <button id="nextAssessmentBtn" type="button" disabled>Lanjut</button>
-                <button id="restartAssessmentBtn" type="button" class="finish hidden">Ulangi Penilaian</button>
-              </div>
-            </div>
-          </section>
-
-          <section id="sourcePanel" class="panel hidden">
-            <div class="research-note">
-              <h3>Dasar Penyusunan</h3>
-              <p>
-                Latihan dibuat orisinal dan tidak menyalin soal dari buku. Topik
-                diselaraskan dengan buku yang disebutkan dan dokumen kurikulum
-                resmi yang terbuka.
-              </p>
-              <ul>
-                <li>Matematika nasional: bilangan, operasi, pengukuran, geometri, data.</li>
-                <li>Math Primary 2 Singapore: numbers to 1000, addition/subtraction to 1000, multiplication/division, fractions, money, length, mass, volume, time, shapes, patterns, graphs.</li>
-                <li>Math Primary 1 catch-up: solids, tessellations, numbers to 100, operations to 100, length, mass, time, temperature.</li>
-                <li>Science Primary: inquiry skills dan fondasi tema diversity, cycles, systems, interactions, energy.</li>
-                <li>WOW with English: halaman resmi Marshall Cavendish menyebut seri English as a Foreign Language untuk Grade K-9, memadukan Cambridge English standards dan Singapore approach, memakai Learn-Try-Apply, explicit grammar/vocabulary, speaking, dan writing support. Nama tema/unit exact perlu dikonfirmasi dari daftar isi buku sekolah.</li>
-              </ul>
-              <div class="source-links">
-                <a href="https://www.moe.gov.sg/primary/curriculum/syllabus" target="_blank" rel="noreferrer">MOE Singapore syllabuses</a>
-                <a href="https://buku.kemdikbud.go.id/" target="_blank" rel="noreferrer">Buku Kemdikbud</a>
-                <a href="https://www.erlangga.co.id/" target="_blank" rel="noreferrer">Erlangga</a>
-                <a href="https://www.mceducation.com/" target="_blank" rel="noreferrer">Marshall Cavendish Education</a>
-                <a href="https://www.mceducation.com/wow-with-english" target="_blank" rel="noreferrer">WOW with English</a>
-                <a href="https://www.moe.gov.sg/media/files/primary/2020-english-language-primary.pdf" target="_blank" rel="noreferrer">MOE English Syllabus 2020</a>
-              </div>
-            </div>
-          </section>
-        </section>
-      </section>
-    </main>
-
-    <script src="app.js"></script>
-  </body>
+    questions.forEach(renderQuestion);
+    textQuestions.forEach(renderTextQuestion);
+    document.getElementById("checkBtn").addEventListener("click", checkAnswers);
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+  </script>
+</body>
 </html>
